@@ -1,0 +1,9 @@
+{
+  "name": "tma-cases",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "20.x" },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.0"
+  }
+}
