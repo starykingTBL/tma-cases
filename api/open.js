@@ -7,7 +7,8 @@ const TIERS = [0, 50, 150, 500];
 
 async function consumePayment(userId, tier) {
   const r = await sql`
-    UPDATE payments SET meta = meta || '{"used":true}'::jsonb
+    UPDATE payments
+    SET meta = meta || '{"used":true}'::jsonb
     WHERE id = (
       SELECT id FROM payments
       WHERE user_id = ${userId}
@@ -16,8 +17,8 @@ async function consumePayment(userId, tier) {
         AND COALESCE(meta->>'used', 'false') = 'false'
       ORDER BY created_at
       LIMIT 1
-      FOR UPDATE SKIP LOCKED
     )
+    AND COALESCE(meta->>'used', 'false') = 'false'
     RETURNING id`;
   return r[0] ? r[0].id : null;
 }
